@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: адача 2.
+ * учебный модуль: обобщённые типы.
+ * задание: задача 2.
  */
-package ru.dudarev.ru.dudarev.generics.task2;
+package ru.dudarev.generics.task2;

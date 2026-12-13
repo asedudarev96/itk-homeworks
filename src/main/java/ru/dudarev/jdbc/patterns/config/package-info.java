@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: омплекс практических заданий по модулю.
+ * учебный модуль: jdbc и многослойная архитектура.
+ * задание: задача 1 — применение паттернов.
  */
-package ru.dudarev.ru.dudarev.jdbc.patterns.config;
+package ru.dudarev.jdbc.patterns.config;

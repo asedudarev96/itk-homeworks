@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: омплекс практических заданий по модулю.
+ * учебный модуль: транзакции jdbc.
+ * задание: общие классы и демонстрации модуля.
  */
-package ru.dudarev.ru.dudarev.transactions;
+package ru.dudarev.transactions;

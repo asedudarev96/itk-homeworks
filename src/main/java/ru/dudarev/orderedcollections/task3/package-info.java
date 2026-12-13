@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: адача 3.
+ * учебный модуль: упорядоченные коллекции.
+ * задание: задача 3.
  */
-package ru.dudarev.ru.dudarev.orderedcollections.task3;
+package ru.dudarev.orderedcollections.task3;

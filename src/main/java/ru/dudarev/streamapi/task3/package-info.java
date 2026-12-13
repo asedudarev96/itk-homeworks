@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: адача 3.
+ * учебный модуль: stream api.
+ * задание: задача 3.
  */
-package ru.dudarev.ru.dudarev.streamapi.task3;
+package ru.dudarev.streamapi.task3;

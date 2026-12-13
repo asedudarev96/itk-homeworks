@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: адача 2.
+ * учебный модуль: коллекции queue.
+ * задание: задача 2.
  */
-package ru.dudarev.ru.dudarev.queue.task2;
+package ru.dudarev.queue.task2;

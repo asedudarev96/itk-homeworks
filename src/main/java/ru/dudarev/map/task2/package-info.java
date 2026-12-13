@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: адача 2.
+ * учебный модуль: коллекции map.
+ * задание: задача 2.
  */
-package ru.dudarev.ru.dudarev.map.task2;
+package ru.dudarev.map.task2;

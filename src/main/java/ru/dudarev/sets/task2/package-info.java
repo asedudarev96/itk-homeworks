@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: адача 2.
+ * учебный модуль: коллекции set.
+ * задание: задача 2.
  */
-package ru.dudarev.ru.dudarev.sets.task2;
+package ru.dudarev.sets.task2;

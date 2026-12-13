@@ -1,5 +1,5 @@
 /**
- * чебный модуль: ru.
- * адание: омплекс практических заданий по модулю.
+ * учебный модуль: исключения java.
+ * задание: общие классы и демонстрации модуля.
  */
-package ru.dudarev.ru.dudarev.exceptions;
+package ru.dudarev.exceptions;
