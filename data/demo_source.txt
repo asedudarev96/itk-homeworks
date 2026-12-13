@@ -1,0 +1,68 @@
+﻿package ru.dudarev.jdbc.demo;
+
+import ru.dudarev.jdbc.DataBatchProcessor;
+import ru.dudarev.jdbc.model.Book;
+import ru.dudarev.jdbc.model.Page;
+
+import java.nio.file.Path;
+
+public class DataBatchProcessorDemo {
+
+    public static void main(String[] args) {
+        DataBatchProcessor processor = new DataBatchProcessor();
+
+        try {
+            System.out.println("========================================");
+            System.out.println("   DATA BATCH PROCESSOR");
+            System.out.println("========================================");
+
+            System.out.println("\n1. РРњРџРћР Рў РљРќРР“ РР— CSV");
+
+            int imported = processor.importBooks(Path.of("data/books_import.csv"));
+
+            System.out.println("РРјРїРѕСЂС‚РёСЂРѕРІР°РЅРѕ РєРЅРёРі: " + imported);
+
+            System.out.println("\n2. РџРћРЎРўР РђРќРР§РќРћР• РџРћР›РЈР§Р•РќРР• РљРќРР“");
+
+            Page<Book> firstPage = processor.getBooksPage(0, 2);
+
+            System.out.println("РЎС‚СЂР°РЅРёС†Р°: " + (firstPage.pageNumber() + 1));
+            System.out.println("Р Р°Р·РјРµСЂ СЃС‚СЂР°РЅРёС†С‹: " + firstPage.pageSize());
+            System.out.println("Р’СЃРµРіРѕ РєРЅРёРі: " + firstPage.totalElements());
+            System.out.println("Р’СЃРµРіРѕ СЃС‚СЂР°РЅРёС†: " + firstPage.totalPages());
+
+            for (Book book : firstPage.content()) {
+                System.out.println(book);
+            }
+
+            System.out.println("Р•СЃС‚СЊ СЃР»РµРґСѓСЋС‰Р°СЏ СЃС‚СЂР°РЅРёС†Р°: " + firstPage.hasNext());
+
+            System.out.println("\n3. РџРћР›РЈР§Р•РќРР• РЎР›Р•Р”РЈР®Р©Р•Р™ РЎРўР РђРќРР¦Р«");
+
+            if (firstPage.hasNext()) {
+                Page<Book> secondPage = processor.getBooksPage(1, 2);
+
+                for (Book book : secondPage.content()) {
+                    System.out.println(book);
+                }
+            }
+            System.out.println("\n4. Р­РљРЎРџРћР Рў РљРќРР“ Р’ CSV");
+
+            Path exportPath = Path.of("data/books_export.csv");
+
+            long exported = processor.exportBooks(exportPath);
+
+            System.out.println("Р­РєСЃРїРѕСЂС‚РёСЂРѕРІР°РЅРѕ РєРЅРёРі: " + exported);
+            System.out.println("Р¤Р°Р№Р»: " + exportPath.toAbsolutePath());
+
+            System.out.println("\n========================================");
+            System.out.println("   РћР‘Р РђР‘РћРўРљРђ Р—РђР’Р•Р РЁР•РќРђ");
+            System.out.println("========================================");
+
+        } catch (Exception e) {
+            System.err.println("РћС€РёР±РєР° РІС‹РїРѕР»РЅРµРЅРёСЏ: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Database Structure Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+        h1, h2 { color: #263238; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 30px;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th { background: #37474f; color: white; }
+        tr:nth-child(even) { background: #eeeeee; }
+        code { color: #1565c0; }
+    </style>
+</head>
+<body>
+<h1>Отчёт о структуре базы данных</h1>
+<p>База данных: library_db</p><p>СУБД: PostgreSQL 17.12</p><h2>Таблица: book_loans</h2><table>
+<tr>
+    <th>Столбец</th>
+    <th>Тип данных</th>
+    <th>Размер</th>
+    <th>Nullable</th>
+    <th>Default</th>
+</tr>
+<tr><td>id</td><td>serial</td><td>10</td><td>NO</td><td>nextval(&#39;book_loans_id_seq&#39;::regclass)</td></tr><tr><td>book_id</td><td>int4</td><td>10</td><td>NO</td><td></td></tr><tr><td>reader_id</td><td>int4</td><td>10</td><td>NO</td><td></td></tr><tr><td>loan_date</td><td>date</td><td>13</td><td>YES</td><td>CURRENT_DATE</td></tr><tr><td>return_date</td><td>date</td><td>13</td><td>YES</td><td></td></tr><tr><td>status</td><td>varchar</td><td>20</td><td>YES</td><td>&#39;BORROWED&#39;::character varying</td></tr><tr><td>due_date</td><td>date</td><td>13</td><td>NO</td><td>(CURRENT_DATE + 14)</td></tr></table><h3>Внешние ключи</h3><ul><li>book_id → books.id</li><li>reader_id → readers.id</li></ul><h2>Таблица: books</h2><table>
+<tr>
+    <th>Столбец</th>
+    <th>Тип данных</th>
+    <th>Размер</th>
+    <th>Nullable</th>
+    <th>Default</th>
+</tr>
+<tr><td>id</td><td>serial</td><td>10</td><td>NO</td><td>nextval(&#39;books_id_seq&#39;::regclass)</td></tr><tr><td>title</td><td>varchar</td><td>255</td><td>NO</td><td></td></tr><tr><td>author</td><td>varchar</td><td>255</td><td>NO</td><td></td></tr><tr><td>available_copies</td><td>int4</td><td>10</td><td>NO</td><td>0</td></tr><tr><td>total_copies</td><td>int4</td><td>10</td><td>NO</td><td>0</td></tr><tr><td>isbn</td><td>varchar</td><td>20</td><td>NO</td><td>NULL::character varying</td></tr><tr><td>genre</td><td>varchar</td><td>50</td><td>NO</td><td>&#39;FICTION&#39;::character varying</td></tr><tr><td>publication_year</td><td>int4</td><td>10</td><td>NO</td><td>0</td></tr><tr><td>description</td><td>text</td><td>2147483647</td><td>YES</td><td></td></tr><tr><td>search_vector</td><td>tsvector</td><td>2147483647</td><td>YES</td><td>(setweight(to_tsvector(&#39;russian&#39;::regconfig, (((COALESCE(title, &#39;&#39;::character varying))::text || &#39; &#39;::text) || (COALESCE(author, &#39;&#39;::character varying))::text)), &#39;A&#39;::&quot;char&quot;) || setweight(to_tsvector(&#39;russian&#39;::regconfig, COALESCE(description, &#39;&#39;::text)), &#39;B&#39;::&quot;char&quot;))</td></tr></table><h3>Внешние ключи</h3><ul></ul><h2>Таблица: readers</h2><table>
+<tr>
+    <th>Столбец</th>
+    <th>Тип данных</th>
+    <th>Размер</th>
+    <th>Nullable</th>
+    <th>Default</th>
+</tr>
+<tr><td>id</td><td>serial</td><td>10</td><td>NO</td><td>nextval(&#39;readers_id_seq&#39;::regclass)</td></tr><tr><td>name</td><td>varchar</td><td>255</td><td>NO</td><td></td></tr><tr><td>email</td><td>varchar</td><td>255</td><td>YES</td><td></td></tr></table><h3>Внешние ключи</h3><ul></ul></body></html>
